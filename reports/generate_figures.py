@@ -10,4 +10,22 @@ fig,ax=plt.subplots(figsize=(8,3.5)); data=np.array([[124,171,227,139,123],[57,7
 for i in range(3):
  for j in range(5): ax.text(j,i,f'${data[i,j]}',ha='center',va='center',color='white' if data[i,j]>145 else '#172b39')
 ax.set_title('Mean advertised nightly price (USD)',loc='left'); fig.tight_layout(); fig.savefig(out/'price_heatmap.png',dpi=160); plt.close(fig)
-fig,ax=plt.subplots(figsize=(8,4.4)); names=['KNN','Linear','Decision tree','Random forest','Lasso','XGBoost']; x=np.arange(6); ax.bar(x-.18,[.18,.17,.49,.79,.46,.55],.36,label='Train',color='#a5bdca'); ax.bar(x+.18,[.35,.36,-.62,.39,.46,.57],.36,label='Test',color='#426b83'); ax.axhline(0,color='#444',lw=.8); ax.set_xticks(x,names,rotation=20,ha='right'); ax.set_ylabel('Reported R²'); ax.legend(frameon=False); ax.set_title('Historical model experiments — original presentation',loc='left'); fig.tight_layout(); fig.savefig(out/'model_comparison.png',dpi=160); plt.close(fig)
+# Saved outputs from Test-Final - Target eco.ipynb, in execution order.
+fig, axes = plt.subplots(1, 2, figsize=(10, 4.5), sharey=True,
+                         gridspec_kw={'width_ratios':[5, 1.3]})
+for ax, names, train, test, title in [
+    (axes[0], ['KNN','Linear','Decision tree','Random forest','XGBoost'],
+     [.1803,.1680,.4848,.7926,.549], [.3447,.3570,-.6160,.3895,.568], 'Nightly price in USD'),
+    (axes[1], ['Lasso'], [.45519696], [.45973953], 'Log price')]:
+    x = np.arange(len(names))
+    for offset, values, label, color in [(-.19,train,'Train','#96b6c8'),(.19,test,'Test','#28546d')]:
+        bars = ax.bar(x+offset, values, .37, label=label, color=color)
+        ax.bar_label(bars, fmt='%.2f', fontsize=9, padding=3)
+    ax.set_xticks(x, names, fontsize=10)
+    ax.set_title(title, loc='left', fontsize=12)
+    ax.axhline(0,color='#444',lw=.8)
+    ax.set_ylim(-.8,1)
+axes[0].set_ylabel('R²')
+axes[0].legend(frameon=False, loc='lower left')
+fig.tight_layout()
+fig.savefig(out/'model_comparison.png',dpi=160)
