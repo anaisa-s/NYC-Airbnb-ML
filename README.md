@@ -1,160 +1,160 @@
-# NYC Airbnb Price Prediction | Machine Learning Project
+# NYC Airbnb Price Prediction
+### Can machine learning support a competitive market-entry pricing strategy?
 
-A data science and machine learning project that analyzes **New York City Airbnb listings** and builds a **pricing prediction model** to support real-world business and expansion decisions for a hospitality management context.
+**Market analysis · Feature engineering · Regression modelling · Business decision support**
 
-This project demonstrates an **end-to-end ML workflow**, from exploratory data analysis to model evaluation, with a strong focus on **interpretability and business value**.
+## Executive Summary
 
----
+Madana Company, a hypothetical European hospitality management business specialising in premium furnished rentals, is considering expansion into New York City. The project investigates where the existing Airbnb supply is concentrated, how advertised nightly prices vary across property types and boroughs, and whether machine learning can provide a useful initial pricing benchmark.
 
-## 🔎 Business Context
+| Key finding | Result |
+|---|---:|
+| Listing concentration in Manhattan and Brooklyn | ~84% combined |
+| Mean entire-home nightly price in Manhattan | $227 |
+| Mean entire-home nightly price in Brooklyn | $171 |
+| Final historical Lasso test R² (log-price scale) | ~0.67 |
 
-New York City is one of the most competitive short-term rental markets in the world, with:
+**Conclusion:** Manhattan and Brooklyn are natural starting points for competitive benchmarking, particularly for entire homes. The original Lasso experiment suggests that listing characteristics contain useful pricing information, but the model is not sufficiently validated to determine an exact launch price or justify expansion on its own.
 
-- 60M+ annual visitors  
-- Strong demand for alternative accommodations  
-- Increasing importance of **professional pricing strategies**
+## 1. Business Context
 
-The goal of this project is to **identify pricing drivers** and build a model that can suggest **competitive market entry prices** rather than exact price certainty.
+The case study assumes an established hospitality operator with more than ten years of experience and over 1,000 properties across France, Spain, Germany and the UK. Its proposed differentiation is professional management, design, reliability and compliance.
 
----
+The analysis addresses three questions:
 
-## 🎯 Project Objectives
+- Where is the existing short-term rental supply concentrated?
+- How do location and accommodation type relate to advertised prices?
+- Can a regression model provide an initial price estimate for a comparable listing?
 
-- Analyze Airbnb market distribution across NYC boroughs  
-- Identify key factors influencing listing prices  
-- Build and compare multiple regression models  
-- Balance predictive performance with interpretability  
-- Deliver actionable insights for pricing strategy  
+This is an educational market-entry scenario, not an actual client engagement or a live market forecast.
 
----
+## 2. Key Findings
 
-## 🧠 Key Insights
+### Market concentration and property mix
 
-### Market Structure
-- **Manhattan and Brooklyn dominate the market**, each representing ~42% of listings
-- **Shared rooms are the least popular** room type across all boroughs
-- Manhattan and Brooklyn have a higher concentration of **entire homes/apartments**
-- Queens, Bronx, and Staten Island rely more heavily on **private rooms**
+![Listing distribution by borough](reports/listing_share.png)
 
-### Pricing Patterns
-- **Manhattan is the most expensive borough**
-- **Entire homes/apartments** are the most expensive room type overall
-- Bronx and Staten Island are consistently the **lowest-priced areas**
+Manhattan and Brooklyn each account for approximately 42% of listings in the original presentation. Queens accounts for 12%, the Bronx 2% and Staten Island 1%. Rounded shares do not sum to exactly 100%.
 
-### Safety & Demand
-- **Manhattan is the only borough where listing density exceeds crime rate**, indicating stronger perceived safety relative to market activity
+Entire homes are more common than private rooms in Manhattan and Brooklyn. Private rooms are more common in Queens, the Bronx and Staten Island. Shared rooms are the least represented category. Listing counts measure supply, not bookings or guest demand.
 
----
+### Pricing patterns
 
-## 📁 Dataset & Features
+![Mean nightly prices by borough and room type](reports/price_heatmap.png)
 
-The dataset includes:
+| Room type | Bronx | Brooklyn | Manhattan | Queens | Staten Island |
+|---|---:|---:|---:|---:|---:|
+| Entire home/apartment | $124 | $171 | $227 | $139 | $123 |
+| Private room | $57 | $73 | $107 | $69 | $58 |
+| Shared room | $64 | $44 | $78 | $56 | $63 |
 
-- Price  
-- Borough and neighborhood  
-- Room type  
-- Availability  
-- Number of reviews  
-- Geographic coordinates (latitude, longitude)  
-- Safety-related indicators  
+Manhattan has the highest mean price in every room category. Its entire-home mean is $56 higher than Brooklyn's (approximately 33%). These are descriptive averages, not recommended prices for individual properties.
 
-The final cleaned dataset used for modeling is:
+### Safety-related indicators
 
-clean_airbnb_crime - Final.csv
+The original analysis compared the geographic distribution of recorded crime counts with the distribution of listings. Manhattan was the only borough whose share of recorded crime was lower than its share of listings in the presentation. This is not a population-adjusted crime rate or evidence of perceived safety. The indicator requires time alignment and an appropriate exposure denominator before it can support location decisions.
 
+## 3. Project Pipeline
 
----
+```mermaid
+flowchart LR
+ A[Data collection] --> B[Cleaning and integration] --> C[Exploratory analysis] --> D[Feature engineering] --> E[Regression experiments] --> F[Model tuning] --> G[Pricing benchmark]
+```
 
-## ⚙️ Machine Learning Approach
+| Stage | Work performed |
+|---|---|
+| Data preparation | Clean Airbnb listing data and integrate crime-related information |
+| EDA | Compare boroughs, room types, geographic patterns and price distributions |
+| Feature engineering | Explore location, property characteristics, availability, reviews and proximity indicators |
+| Model development | Compare six regression algorithms and alternative target transformations |
+| Evaluation | Examine training and test scores, generalisation and tuning |
+| Communication | Present market findings, model potential and improvement priorities |
 
-### Models Evaluated
-- K-Nearest Neighbors  
-- Linear Regression  
-- Decision Tree  
-- Random Forest  
-- **Lasso Regression**  
-- XGBoost Regression  
+## 4. Data & Features
 
-### Model Evaluation
-- Train/test split
-- Performance measured using regression scores (R²)
-- Focus on **generalization**, not just training accuracy
+The repository contains a prepared historical listing-level dataset: [`cleaned_airbnb_crime - Final.csv`](cleaned_airbnb_crime%20-%20Final.csv). The prediction target is advertised nightly price in USD, not realised revenue.
 
-### Final Model Choice
-- **Lasso Regression (~67% accuracy)**  
-- Chosen for:
-  - Interpretability  
-  - Stability  
-  - Business usability  
+Candidate features explored include borough and neighbourhood, latitude and longitude, room type, bedrooms, bathrooms, availability, minimum nights, reviews, distance to landmarks and crime counts. The original feature-selection criteria were relevance, non-redundancy, predictive power, simplicity and sufficient variance.
 
-While more complex models showed potential, Lasso provided the **best balance between performance and explainability**.
+The original raw inputs and their exact vintage are not independently verified here. The historical snapshot should not be treated as a current market dataset.
 
----
+## 5. Machine Learning & Model Comparison
 
-## 📈 Results Summary
+The original presentation reports the following rounded training and test regression scores (R²). These are historical experimental results; target transformations and evaluation configurations should be checked in the notebooks before making direct comparisons.
 
-- Best model accuracy: **~67%**
-- Model is **useful but not perfect**
-- Provides strong **directional pricing guidance**
-- Suitable for **competitive market entry decisions**
+| Model | Train R² | Test R² |
+|---|---:|---:|
+| K-Nearest Neighbors | 0.18 | 0.35 |
+| Linear Regression | 0.17 | 0.36 |
+| Decision Tree | 0.49 | -0.62 |
+| Random Forest | 0.79 | 0.39 |
+| Lasso Regression | 0.46 | 0.46 |
+| XGBoost Regression | 0.55 | 0.57 |
 
-This model is intended to **support decision-making**, not replace human judgment.
+![Original model comparison](reports/model_comparison.png)
 
----
+The decision tree's negative test R² indicates poor generalisation. Random Forest shows a substantial train–test gap. XGBoost has the strongest reported test score in this initial comparison, while Lasso has matching rounded train and test scores.
 
-## 🛠 Tech Stack
+### Final historical experiment: Lasso Regression
 
-- Python  
-- Jupyter Notebook  
-- pandas, numpy  
-- scikit-learn  
-- matplotlib, seaborn  
+The original project selected a tuned Lasso model, reporting a test R² of approximately **0.67 on the log-transformed price target**. L1 regularisation offers a useful approach to controlling model complexity. R² is not percentage accuracy, and the log-scale score cannot be interpreted as the proportion of dollar prices predicted correctly.
 
----
+The historical tuning workflow requires further validation: target encoding must be fitted within each training fold, convergence should be checked, and MAE/RMSE should be reported on the original USD scale. No unverified dollar error is attributed to the historical Lasso model.
 
-## 📂 Repository Structure
+## 6. Business Impact & Recommendations
+
+The analysis provides an initial framework for market screening and competitive pricing, rather than a final investment decision.
+
+- Benchmark entire-home listings in Manhattan and Brooklyn first, while comparing acquisition and operating costs.
+- Use borough and room-type averages as context, not as automatic launch prices.
+- Validate property-level estimates against comparable listings and current market conditions.
+- Confirm legal eligibility and short-term rental restrictions before evaluating any property.
+- Combine price estimates with occupancy, operating costs and regulatory constraints to assess commercial viability.
+
+No realised revenue uplift, profitability improvement or actual market-entry outcome was measured.
+
+## 7. Tools & Technologies
+
+Python · Jupyter Notebook · pandas · NumPy · scikit-learn · XGBoost · Matplotlib · Seaborn
+
+## 8. Project Structure
 
 ```text
 NYC-Airbnb-ML/
-├── clean_airbnb_crime - Final.csv   # Final cleaned and enriched dataset used for modeling
-├── EDA.ipynb                        # Exploratory Data Analysis and market insights
-├── Data Cleaning -Final.ipynb       # Data preprocessing and feature engineering
-├── Test-Final.ipynb                 # Model training and evaluation
-├── Test-Final - Target eco.ipynb    # Alternative target modeling and comparison
-├── Tuning.ipynb                     # Hyperparameter tuning and optimization
-└── README.md                        # Project documentation
+├── Data Cleaning -Final.ipynb
+├── EDA.ipynb
+├── Test-Final.ipynb
+├── Test-Final - Target eco.ipynb
+├── Tuning.ipynb
+├── cleaned_airbnb_crime - Final.csv
+├── Nova pasta/
+├── reports/                         # Figures, script and original presentation
+│   └── NYC_Airbnb_Presentation.pdf
+└── README.md
 ```
 
+Start with [EDA](EDA.ipynb), then review the [model experiments](Test-Final.ipynb), [alternative target experiments](Test-Final%20-%20Target%20eco.ipynb) and [tuning notebook](Tuning.ipynb). The [cleaning notebook](Data%20Cleaning%20-Final.ipynb) documents the preparation stage. The prepared CSV is available, but complete raw-to-model reproducibility has not been established. Some historical notebook paths may need adjustment.
 
+## 9. Limitations & Future Improvements
 
----
+- Historical listing prices do not establish demand, occupancy or achievable revenue.
+- Reviews and availability may not be known when pricing a new property; restrict features to information available at prediction time.
+- Use fold-safe preprocessing, a simple baseline, cross-validation and an untouched test set.
+- Report MAE, RMSE and R² in USD, with error analysis by borough, room type and price band.
+- Add amenities, property quality, check-in/out flexibility, seasonality and economic and social risk indicators.
+- Validate on more recent data and evaluate geographic and temporal generalisation before deployment.
 
-## 🚀 Future Improvements
+## 10. Conclusion
 
-- Add amenities and text-based features
-- Incorporate seasonality effects
-- Apply cross-validation pipelines
-- Improve accuracy beyond the 67% benchmark
-- Deploy model as a pricing decision support tool
+The Lasso Regression model provides a useful starting point for competitive pricing, but more comprehensive data is needed to improve its predictive performance. Additional information on property amenities, check-in and check-out flexibility, and economic and social risk factors could support more informed pricing decisions, reduce business risk and increase revenue potential. These benefits remain prospective and require further validation.
 
+## 11. Project Presentation
 
----
-## 🔗 Sources & References
+[View the original project presentation (PDF)](reports/NYC_Airbnb_Presentation.pdf) · [Canva version](https://canva.link/21r2hn0f1j5mw7x)
 
-- [NYC Aibnb data 2024](https://www.kaggle.com/datasets/vrindakallu/new-york-dataset)
-- [📊 Final Presentation ](https://www.canva.com/design/DAGwRaJOshU/c8D_6Pj9DCQIhYEQJL2oPw/edit?utm_content=DAGwRaJOshU&utm_campaign=designshare&utm_medium=link2&utm_source=sharebutton): Overall project and key findings.
+## 12. Sources & Authors
 
----
-## 👨‍💻 Author
+- [Original project presentation](https://canva.link/21r2hn0f1j5mw7x), slides 4–11: source of the historical figures and model scores. README charts reproduce the rounded slide values; they are not new model runs.
+- [Project repository](https://github.com/anaisa-s/NYC-Airbnb-ML): notebooks and prepared data.
 
-**Anaísa Sena**   
-GitHub: [AnaisaSena](https://github.com/anaisa-s)
-
-**Madhuridevi Dharmaraj**   
-GitHub: [MadhurideviDharmaraj](https://github.com/MadhurideviD)
-
----
-
-## 📜 License
-
-This project is intended for educational and demonstration purposes. You are free to use and adapt it with credit.
+**Anaísa Sena** · **Madhuridevi Dharmaraj** — collaborative educational project.
