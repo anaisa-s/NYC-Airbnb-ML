@@ -9,10 +9,10 @@ Madana Company, a hypothetical European hospitality management business speciali
 
 | Key finding | Result |
 |---|---:|
-| Listing concentration in Manhattan and Brooklyn | 84.62% combined |
+| Listing concentration in Manhattan and Brooklyn | ~84% combined |
 | Mean entire-home nightly price in Manhattan | $227 |
 | Mean entire-home nightly price in Brooklyn | $171 |
-| Final historical Lasso test R² (log-price scale) | ~0.67 |
+| Final historical Lasso test R² (log-price scale) | 0.6719 |
 
 **Conclusion:** Manhattan and Brooklyn are natural starting points for competitive benchmarking, particularly for entire homes. The original Lasso experiment suggests that listing characteristics contain useful pricing information, but the model is not sufficiently validated to determine an exact launch price or justify expansion on its own.
 
@@ -34,7 +34,7 @@ This is an educational market-entry scenario, not an actual client engagement or
 
 ![Listing distribution by borough](reports/listing_share.png)
 
-Brooklyn accounts for 42.42% of listings and Manhattan for 42.20%. The combined share uses the unrounded counts from [EDA](EDA.ipynb). The chart rounds each share to the nearest whole percentage point.
+Manhattan and Brooklyn each account for approximately 42% of listings in the original presentation. Queens accounts for 12%, the Bronx 2% and Staten Island 1%. Rounded shares do not sum to exactly 100%.
 
 Entire homes are more common than private rooms in Manhattan and Brooklyn. Private rooms are more common in Queens, the Bronx and Staten Island. Shared rooms are the least represented category. Listing counts measure supply, not bookings or guest demand.
 
@@ -80,26 +80,24 @@ The original raw inputs and their exact vintage are not independently verified h
 
 ## 5. Machine Learning & Model Comparison
 
-The table and chart use saved outputs from [Test-Final - Target eco.ipynb](Test-Final%20-%20Target%20eco.ipynb). The first five models are evaluated on nightly prices in dollars. XGBoost predictions were converted back to dollars before scoring. Lasso was scored on log-transformed prices and is shown separately. Scores on different scales should be interpreted separately.
+The table reports historical training and test regression scores (R²). KNN test and Decision Tree training scores are shown to four decimal places using the values supplied for this revision; other initial scores retain the presentation’s precision. These are historical experimental results; target transformations and evaluation configurations should be checked in the notebooks before making direct comparisons.
 
 | Model | Train R² | Test R² |
 |---|---:|---:|
-| K-Nearest Neighbors | 0.18 | 0.34 |
+| K-Nearest Neighbors | 0.18 | 0.3447 |
 | Linear Regression | 0.17 | 0.36 |
-| Decision Tree | 0.48 | -0.62 |
+| Decision Tree | 0.4848 | -0.62 |
 | Random Forest | 0.79 | 0.39 |
+| Lasso Regression | 0.46 | 0.46 |
 | XGBoost Regression | 0.55 | 0.57 |
-| Lasso Regression (log price) | 0.46 | 0.46 |
 
-![Notebook model scores](reports/model_comparison.png)
+![Original model comparison](reports/model_comparison.png)
 
-XGBoost achieved the highest test R² among these dollar-scale results. The decision tree performed worse on the test set than a constant prediction using the test mean.
-
-The [original slides](reports/NYC_Airbnb_Presentation.pdf) show 0.35 for KNN test R² and 0.49 for decision tree training R². The saved outputs are 0.3447 and 0.4848, which round to 0.34 and 0.48. The notebook also contains a separate XGBoost run trained on raw prices.
+The decision tree's negative test R² indicates poor generalisation. Random Forest shows a substantial train–test gap. XGBoost has the strongest reported test score in this initial comparison, while Lasso has matching rounded train and test scores.
 
 ### Final historical experiment: Lasso Regression
 
-The original project selected a tuned Lasso model, reporting a test R² of **0.6719** for `log1p(price)` in [Tuning.ipynb](Tuning.ipynb). L1 regularisation offers a useful approach to controlling model complexity. R² is not percentage accuracy, and the log-scale score cannot be interpreted as the proportion of dollar prices predicted correctly.
+The original project selected a tuned Lasso model, reporting a test R² of **0.6719 on the log-transformed price target**. L1 regularisation offers a useful approach to controlling model complexity. R² is not percentage accuracy, and the log-scale score cannot be interpreted as the proportion of dollar prices predicted correctly.
 
 The historical tuning workflow requires further validation: target encoding must be fitted within each training fold, convergence should be checked, and MAE/RMSE should be reported on the original USD scale. No unverified dollar error is attributed to the historical Lasso model.
 
@@ -130,8 +128,7 @@ NYC-Airbnb-ML/
 ├── Tuning.ipynb
 ├── cleaned_airbnb_crime - Final.csv
 ├── Nova pasta/
-├── reports/                         # Figures, script and original presentation
-│   └── NYC_Airbnb_Presentation.pdf
+├── reports/                         # README figures and figure-generation script
 └── README.md
 ```
 
@@ -148,15 +145,15 @@ Start with [EDA](EDA.ipynb), then review the [model experiments](Test-Final.ipyn
 
 ## 10. Conclusion
 
-The Lasso Regression model provides a useful starting point for competitive pricing, but more comprehensive data is needed to improve its predictive performance. Additional information on property amenities, check-in and check-out flexibility, and economic and social risk factors could support more informed pricing decisions, reduce business risk and increase revenue potential. These benefits remain prospective and require further validation.
+The tuned Lasso model provides a useful starting point for competitive pricing, but more comprehensive data are needed to improve its predictive performance. Additional information on property amenities, check-in and check-out flexibility, and economic and social risk factors could support more informed pricing decisions, help reduce risk and improve revenue potential. These benefits remain to be validated.
 
 ## 11. Project Presentation
 
-[View the original project presentation (PDF)](reports/NYC_Airbnb_Presentation.pdf) · [Canva version](https://canva.link/21r2hn0f1j5mw7x)
+[View the original project presentation on Canva](https://canva.link/21r2hn0f1j5mw7x).
 
 ## 12. Sources & Authors
 
-- [Original project presentation](https://canva.link/21r2hn0f1j5mw7x), for the business case and historical results. The charts use [EDA](EDA.ipynb) calculations on the prepared CSV and saved model outputs. No models were retrained.
+- [Original project presentation](https://canva.link/21r2hn0f1j5mw7x), slides 4–11: source of the historical figures and model scores. README charts reproduce the slide values except for the two model scores shown at higher precision; they are not new model runs.
 - [Project repository](https://github.com/anaisa-s/NYC-Airbnb-ML): notebooks and prepared data.
 
 **Anaísa Sena** · **Madhuridevi Dharmaraj** — collaborative educational project.
